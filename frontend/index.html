@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:25px;
+  background:radial-gradient(circle,#12345c,#030813 75%);
+   color:#eaf6ff;font-family:Arial,sans-serif;
+    display:grid;place-items:center;
+    }
+    .app{width:100%;max-width:650px;text-align:center}
+    h1{letter-spacing:10px;color:#65caff}
+    .status{color:#42e7bd;letter-spacing:3px}
+    .core{
+     width:190px;height:190px;border:3px solid #38bfff;
+      border-radius:50%;margin:35px auto;
+       display:grid;place-items:center;
+        box-shadow:0 0 30px #168fff,inset 0 0 25px #168fff;
+         animation:pulse 3s infinite;
+         }
+         .core span{font-size:65px;color:#8ce5ff}
+         @keyframes pulse{50%{box-shadow:0 0 60px #168fff,inset 0 0 45px #168fff}}
+         .panel{background:#0b1b30;border:1px solid #24577d;
+          border-radius:18px;padding:20px}
+          #messages{min-height:100px;max-height:230px;overflow:auto;text-align:left}
+          .message{background:#142d48;padding:12px;margin:8px 0;border-radius:10px}
+          .controls{display:flex;gap:8px}
+          input{flex:1;min-width:0;padding:13px;border-radius:9px;
+           background:#071326;color:white;border:1px solid #3475a8}
+           button{padding:13px;border:0;border-radius:9px;background:#087fc4;color:white}
+           .mic{margin-top:15px;border-radius:50%;width:60px;height:60px;font-size:22px}
+           </style>
+           </head>
+           <body>
+           <main class="app">
+           <h1>J.A.R.V.I.S</h1>
+           <p class="status">● SYSTEM ONLINE</p>
+           <div class="core"><span>◉</span></div>
+           <h2>Good day. I am JARVIS.</h2>
+           <p>Your personal AI assistant</p>
+           <section class="panel">
+           <div id="messages">
+           <div class="message">JARVIS interface initialized. Awaiting connection.</div>
+           </div>
+           <div class="controls">
+           <input id="prompt" placeholder="Talk to JARVIS...">
+           <button onclick="sendMessage()">SEND</button>
+           </div>
+           <button class="mic" onclick="listen()">🎙</button>
+           <p id="voiceStatus">Voice input ready</p>
+           </section>
+           </main>
+           <script>
+           function sendMessage(){
+            const input=document.getElementById('prompt');
+             if(!input.value.trim())return;
+              const box=document.getElementById('messages');
+               const item=document.createElement('div');
+                item.className='message';
+                 item.textContent='YOU: '+input.value;
+                  box.appendChild(item);
+                   input.value='';
+                   }
+                   function listen(){
+                    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+                     if(!SR){
+                       document.getElementById('voiceStatus').textContent='Voice recognition unavailable';
+                         return;
+                          }
+                           const recognition=new SR();
+                            recognition.lang='en-IN';
+                             recognition.onresult=e=>{
+                               document.getElementById('prompt').value=e.results[0][0].transcript;
+                                };
+                                 recognition.onerror=()=>{
+                                   document.getElementById('voiceStatus').textContent='Check microphone permission';
+                                    };
+                                     recognition.start();
+                                      document.getElementById('voiceStatus').textContent='Listening...';
+                                      }
+                                      </script>
+                                      </body>
+                                      </html>
+
+
+                                      
